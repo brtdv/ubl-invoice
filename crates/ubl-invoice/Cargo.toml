@@ -6,6 +6,8 @@ keywords = ["ubl", "invoice", "peppol", "en16931", "e-invoice"]
 categories = ["encoding", "finance"]
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
 
 [dependencies]
 chrono = { version = "0.4.45", default-features = false, features = ["std"] }

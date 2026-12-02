@@ -5,6 +5,7 @@ description = "Development tasks for this workspace, such as generating the UBL 
 publish = false
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 
 [dependencies]
 roxmltree = "0.21"

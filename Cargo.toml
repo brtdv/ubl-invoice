@@ -5,6 +5,7 @@ members = ["crates/ubl-invoice", "crates/ubl-validator", "xtask"]
 [workspace.package]
 edition = "2024"
 license = "MIT"
+repository = "https://github.com/brtdv/ubl-invoice"
 
 [workspace.lints.rust]
 missing_docs = "warn"
