@@ -1,5 +1,9 @@
 # ubl-invoice (Rust)
 
+[![crates.io](https://img.shields.io/crates/v/ubl-invoice.svg)](https://crates.io/crates/ubl-invoice)
+[![docs.rs](https://img.shields.io/docsrs/ubl-invoice)](https://docs.rs/ubl-invoice)
+[![CI](https://github.com/brtdv/ubl-invoice/actions/workflows/ci.yml/badge.svg)](https://github.com/brtdv/ubl-invoice/actions/workflows/ci.yml)
+
 Create, read and validate UBL 2.1 documents in Rust, such as EN 16931 and
 Peppol BIS Billing invoices and credit notes. A more complete Rust port of the
 PHP library I started at

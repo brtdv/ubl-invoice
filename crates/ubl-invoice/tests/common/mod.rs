@@ -362,32 +362,6 @@ pub fn simple_debit_note() -> DebitNote {
     .with_tax_total(tax_total())
 }
 
-/// Encodes bytes as standard base64, the encoding of embedded binary objects.
-///
-/// The crate keeps the value of a `BinaryObject` as a base64 string and has
-/// no encoder of its own, and the tests may not add a dependency for one.
-pub fn base64_encode(bytes: &[u8]) -> String {
-    const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut encoded = String::with_capacity(bytes.len().div_ceil(3) * 4);
-    for chunk in bytes.chunks(3) {
-        let group = chunk
-            .iter()
-            .enumerate()
-            .fold(0_u32, |group, (index, byte)| {
-                group | (u32::from(*byte) << (16 - 8 * index))
-            });
-        for position in 0..4 {
-            if position <= chunk.len() {
-                let index = (group >> (18 - 6 * position)) & 0x3F;
-                encoded.push(char::from(ALPHABET[index as usize]));
-            } else {
-                encoded.push('=');
-            }
-        }
-    }
-    encoded
-}
-
 /// Reads a binary file from `tests/fixtures`.
 pub fn fixture_bytes(name: &str) -> Vec<u8> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))

@@ -20,6 +20,7 @@
 //! | `TextType`, `NameType` | [`Text`] |
 //! | `TimeType` | [`Time`] |
 
+mod base64;
 mod binary;
 mod number;
 mod temporal;

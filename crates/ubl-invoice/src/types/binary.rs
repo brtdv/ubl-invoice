@@ -1,5 +1,6 @@
 //! Embedded binary content, such as a PDF attached to an invoice.
 
+use super::base64;
 use crate::Error;
 use crate::xml::{Element, Tag, XmlElement, XmlWriter};
 
@@ -39,6 +40,43 @@ impl BinaryObject {
             character_set_code: None,
             uri: None,
         }
+    }
+
+    /// Creates a binary object from raw bytes, such as the content of a PDF.
+    ///
+    /// ```
+    /// use ubl_invoice::types::BinaryObject;
+    ///
+    /// let attachment = BinaryObject::from_bytes(b"%PDF-1.7", "application/pdf")
+    ///     .with_filename("invoice.pdf");
+    ///
+    /// assert_eq!(attachment.value, "JVBERi0xLjc=");
+    /// ```
+    pub fn from_bytes(bytes: &[u8], mime_code: impl Into<String>) -> Self {
+        Self::new(base64::encode(bytes), mime_code)
+    }
+
+    /// Decodes the content into raw bytes, for example to save an attachment.
+    ///
+    /// ```
+    /// use ubl_invoice::types::BinaryObject;
+    ///
+    /// let attachment = BinaryObject::new("JVBERi0xLjc=", "application/pdf");
+    ///
+    /// assert_eq!(attachment.to_bytes()?, b"%PDF-1.7");
+    /// # Ok::<(), ubl_invoice::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::InvalidBase64`] when the content is not valid Base64.
+    pub fn to_bytes(&self) -> Result<Vec<u8>, Error> {
+        base64::decode(&self.value).ok_or_else(|| Error::InvalidBase64 {
+            filename: self
+                .filename
+                .clone()
+                .unwrap_or_else(|| "(unnamed)".to_owned()),
+        })
     }
 
     /// Sets the file name of the content.
@@ -93,6 +131,18 @@ mod tests {
         assert_eq!(
             write(cbc("EmbeddedDocumentBinaryObject"), &object),
             r#"<cbc:EmbeddedDocumentBinaryObject mimeCode="application/pdf" filename="invoice.pdf">JVBERi0=</cbc:EmbeddedDocumentBinaryObject>"#
+        );
+    }
+
+    #[test]
+    fn to_bytes_returns_error_when_the_content_is_not_base64() {
+        let object = BinaryObject::new("not base64!", "application/pdf").with_filename("a.pdf");
+
+        let error = object.to_bytes().unwrap_err();
+
+        assert_eq!(
+            error.to_string(),
+            "the embedded content `a.pdf` is not valid Base64"
         );
     }
 

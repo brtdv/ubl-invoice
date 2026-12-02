@@ -2,18 +2,15 @@
 
 mod common;
 
-use common::{assert_schema_valid, base64_encode, fixture_bytes, rich_invoice};
+use common::{assert_schema_valid, fixture_bytes, rich_invoice};
 use ubl_invoice::Document;
 use ubl_invoice::cac::{Attachment, DocumentReference};
 use ubl_invoice::documents::Invoice;
 use ubl_invoice::types::BinaryObject;
 
 fn invoice_with_inline_pdf() -> Invoice {
-    let pdf = BinaryObject::new(
-        base64_encode(&fixture_bytes("SampleInvoice.pdf")),
-        "application/pdf",
-    )
-    .with_filename("Invoice.pdf");
+    let pdf = BinaryObject::from_bytes(&fixture_bytes("SampleInvoice.pdf"), "application/pdf")
+        .with_filename("Invoice.pdf");
     let reference = DocumentReference::new("Invoice.pdf")
         .with_attachment(Attachment::new().with_embedded_document_binary_object(pdf));
     rich_invoice().with_additional_document_reference(reference)

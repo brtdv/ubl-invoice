@@ -33,3 +33,9 @@ pub use error::Error;
 // Amounts and quantities are decimals, so callers need the type to build them.
 pub use rust_decimal::Decimal;
 pub use xml::{CAC_NAMESPACE, CBC_NAMESPACE, EXT_NAMESPACE};
+
+// Compiles the examples in the README as doctests, so that what the crate
+// page shows keeps working.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;

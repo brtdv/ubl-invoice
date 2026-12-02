@@ -42,6 +42,13 @@ pub enum Error {
         attribute: &'static str,
     },
 
+    /// Embedded binary content is not valid Base64.
+    #[error("the embedded content `{filename}` is not valid Base64")]
+    InvalidBase64 {
+        /// File name of the content, or a placeholder when it has none.
+        filename: String,
+    },
+
     /// The text of an element does not parse as the type the schema declares.
     #[error("`{element}` holds `{value}`, which is not a valid {expected}")]
     InvalidValue {

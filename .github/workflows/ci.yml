@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch makes the running check obsolete.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Format, lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      # The tests validate written documents against the UBL schemas with xmllint.
+      - name: Install xmllint
+        run: sudo apt-get update && sudo apt-get install --yes libxml2-utils
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      # Fails when someone edits the generated model by hand or changes the
+      # generator without regenerating.
+      - name: Generated code is up to date
+        run: |
+          cargo xtask codegen
+          git diff --exit-code -- crates/ubl-invoice/src
+
+      - name: Package
+        run: cargo package --package ubl-invoice --locked
