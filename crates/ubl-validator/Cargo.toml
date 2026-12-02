@@ -1,0 +1,29 @@
+[package]
+name = "ubl-validator"
+version = "0.1.0"
+description = "Validate UBL invoices against the EN 16931 and Peppol BIS Billing rules, without Java"
+keywords = ["ubl", "peppol", "en16931", "schematron", "validation"]
+categories = ["development-tools::testing", "finance"]
+# The rule files this crate embeds come from `spec/` at the workspace root and
+# carry their own licences (EUPL 1.2 for the CEN rules), so publishing waits
+# until the licence notice for them is settled.
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ubl-validate"
+path = "src/main.rs"
+
+[dependencies]
+roxmltree = "0.21"
+thiserror = "2.0.21"
+xee-xpath = "0.1.5"
+xot = "0.31.2"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+roxmltree = "0.21"
+
+[lints]
+workspace = true

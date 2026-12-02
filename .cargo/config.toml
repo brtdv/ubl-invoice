@@ -1,0 +1,3 @@
+[alias]
+# `cargo xtask <task>` runs a development task from the `xtask` crate.
+xtask = "run --package xtask --"

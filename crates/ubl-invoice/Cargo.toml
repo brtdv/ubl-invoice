@@ -1,0 +1,23 @@
+[package]
+name = "ubl-invoice"
+version = "0.1.0"
+description = "Create, read and validate UBL 2.1 documents such as Peppol BIS invoices and credit notes"
+keywords = ["ubl", "invoice", "peppol", "en16931", "e-invoice"]
+categories = ["encoding", "finance"]
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+quick-xml = "0.42.0"
+rust_decimal = "1.43.0"
+thiserror = "2.0.21"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+# Path only, without version: cargo drops the dependency when publishing, so
+# the validator and its large dependency tree never reach users of this crate.
+ubl-validator = { path = "../ubl-validator" }
+
+[lints]
+workspace = true

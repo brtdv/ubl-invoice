@@ -1,0 +1,3 @@
+# Proper nouns that the `doc_markdown` lint would otherwise want in backticks.
+# The ".." entry keeps clippy's default list.
+doc-valid-idents = ["XPath", "CodeList", ".."]

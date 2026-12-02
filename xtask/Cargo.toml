@@ -1,0 +1,13 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+description = "Development tasks for this workspace, such as generating the UBL model from the XSD files"
+publish = false
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+roxmltree = "0.21"
+
+[lints]
+workspace = true
